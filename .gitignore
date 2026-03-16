@@ -1,0 +1,7 @@
+node_modules/
+dist/
+output/
+.codex/
+.env.local
+devserver*.log
+*.tsbuildinfo

@@ -1,0 +1,221 @@
+import type { ProductSchema, TransactionSchema, UserSchema } from "../types";
+
+export const marketplaceUsers: UserSchema[] = [
+  {
+    userId: "user-adi-levi",
+    name: "עדי לוי",
+    email: "adi@apex-pingpong.co.il",
+    rating: 4.9,
+    activeListings: ["blade-viscaria-fl", "rubber-dignics-09c"],
+  },
+  {
+    userId: "user-noam-cohen",
+    name: "נועם כהן",
+    email: "noam@apex-pingpong.co.il",
+    rating: 4.8,
+    activeListings: ["blade-carbonado-145", "rubber-rakza-z"],
+  },
+  {
+    userId: "user-shira-mizrahi",
+    name: "שירה מזרחי",
+    email: "shira@apex-pingpong.co.il",
+    rating: 5,
+    activeListings: ["rubber-hurricane-3-neo", "blade-acoustic-inner"],
+  },
+];
+
+export const products: ProductSchema[] = [
+  {
+    productId: "blade-viscaria-fl",
+    title: "Viscaria FL",
+    brand: "Butterfly",
+    type: "blade",
+    price: 1280,
+    originalPrice: 1390,
+    condition: "משומש במצב מצוין",
+    stats: { speed: 9, spin: 8, control: 7 },
+    description: "אחד העצים המבוקשים בסבב התחרותי, עם תחושת קרבון חדה ויציאה מהירה מהיד.",
+    images: [
+      "https://images.unsplash.com/photo-1662386392847-8849cf0e6189?auto=format&fit=crop&w=900&q=80",
+    ],
+    sellerId: "user-adi-levi",
+    listedAt: "2026-03-08",
+    isFeaturedDeal: true,
+    isNewArrival: true,
+  },
+  {
+    productId: "rubber-dignics-09c",
+    title: "Dignics 09C",
+    brand: "Butterfly",
+    type: "rubber",
+    price: 319,
+    originalPrice: 369,
+    condition: "משומש במצב מצוין",
+    stats: { speed: 8, spin: 10, control: 8 },
+    description: "גומי היברידי עם אחיזה חזקה, קשת גבוהה ויציבות מעולה על פתיחה קצרה.",
+    images: [
+      "https://images.unsplash.com/photo-1770189993552-04e03bc324a0?auto=format&fit=crop&w=900&q=80",
+    ],
+    sellerId: "user-adi-levi",
+    listedAt: "2026-03-06",
+    isFeaturedDeal: true,
+  },
+  {
+    productId: "blade-carbonado-145",
+    title: "Carbonado 145",
+    brand: "Stiga",
+    type: "blade",
+    price: 940,
+    condition: "מצב טוב",
+    stats: { speed: 9, spin: 8, control: 6 },
+    description: "עץ מהיר במיוחד עם פידבק ישיר, מתאים לשחקני לחץ ו-first ball attack.",
+    images: [
+      "https://images.unsplash.com/photo-1516703713542-594d741f66c1?auto=format&fit=crop&w=900&q=80",
+    ],
+    sellerId: "user-noam-cohen",
+    listedAt: "2026-03-05",
+    isNewArrival: true,
+  },
+  {
+    productId: "rubber-hurricane-3-neo",
+    title: "Hurricane 3 Neo Provincial Blue Sponge",
+    brand: "DHS",
+    type: "rubber",
+    price: 249,
+    condition: "חדש מהקופסה",
+    stats: { speed: 7, spin: 10, control: 8 },
+    description: "הבחירה הקלאסית ללופ ראשון כבד, סרב ספיני ושליטה מעולה במשחק קצר.",
+    images: [
+      "https://images.unsplash.com/photo-1516703713542-594d741f66c1?auto=format&fit=crop&w=900&q=80",
+    ],
+    sellerId: "user-shira-mizrahi",
+    listedAt: "2026-03-10",
+    isNewArrival: true,
+  },
+  {
+    productId: "blade-acoustic-inner",
+    title: "Acoustic Inner Carbon",
+    brand: "Nittaku",
+    type: "blade",
+    price: 1110,
+    condition: "חדש מהקופסה",
+    stats: { speed: 8, spin: 8, control: 9 },
+    description: "עץ מאוזן עם dwell time ארוך יותר, מתאים לשחקנים שמחפשים תחושה עשירה ודיוק.",
+    images: [
+      "https://images.unsplash.com/photo-1662386392847-8849cf0e6189?auto=format&fit=crop&w=900&q=80",
+    ],
+    sellerId: "user-shira-mizrahi",
+    listedAt: "2026-03-09",
+    isFeaturedDeal: true,
+  },
+  {
+    productId: "rubber-rakza-z",
+    title: "Rakza Z Extra Hard",
+    brand: "Yasaka",
+    type: "rubber",
+    price: 229,
+    condition: "משומש במצב מצוין",
+    stats: { speed: 8, spin: 9, control: 8 },
+    description: "גומי היברידי עם ספין גבוה על חצי מרחק ותגובה יציבה ב-counter topspin.",
+    images: [
+      "https://images.unsplash.com/photo-1662386392847-8849cf0e6189?auto=format&fit=crop&w=900&q=80",
+    ],
+    sellerId: "user-noam-cohen",
+    listedAt: "2026-03-04",
+  },
+  {
+    productId: "blade-hugo-hal",
+    title: "Hugo HAL",
+    brand: "Xiom",
+    type: "blade",
+    price: 1030,
+    condition: "משומש במצב מצוין",
+    stats: { speed: 8, spin: 8, control: 8 },
+    description: "עץ OFF מאוזן עם sweet spot רחב, מתאים לשחקן התקפי שמעריך דיוק ביציאה.",
+    images: [
+      "https://images.unsplash.com/photo-1770189993552-04e03bc324a0?auto=format&fit=crop&w=900&q=80",
+    ],
+    sellerId: "user-noam-cohen",
+    listedAt: "2026-03-03",
+  },
+  {
+    productId: "rubber-k3",
+    title: "K3",
+    brand: "Tibhar",
+    type: "rubber",
+    price: 279,
+    originalPrice: 325,
+    condition: "חדש מהקופסה",
+    stats: { speed: 8, spin: 9, control: 7 },
+    description: "בחירה אגרסיבית לשחקן modern hybrid עם יציאה חדה ו-grip גבוה על הכדור.",
+    images: [
+      "https://images.unsplash.com/photo-1516703713542-594d741f66c1?auto=format&fit=crop&w=900&q=80",
+    ],
+    sellerId: "user-adi-levi",
+    listedAt: "2026-03-07",
+    isFeaturedDeal: true,
+  },
+  {
+    productId: "blade-rosewood-nct-v",
+    title: "Rosewood NCT V",
+    brand: "Stiga",
+    type: "blade",
+    price: 870,
+    condition: "מצב טוב",
+    stats: { speed: 8, spin: 7, control: 8 },
+    description: "חמש שכבות עץ מלא עם תחושה קלאסית ומהלך חבטה נקי למי שמעדיף עץ טבעי.",
+    images: [
+      "https://images.unsplash.com/photo-1516703713542-594d741f66c1?auto=format&fit=crop&w=900&q=80",
+    ],
+    sellerId: "user-shira-mizrahi",
+    listedAt: "2026-03-01",
+  },
+];
+
+export const marketplaceTransactions: TransactionSchema[] = [
+  {
+    transactionId: "txn-1001",
+    productId: "blade-viscaria-fl",
+    sellerId: "user-adi-levi",
+    buyerId: "user-noam-cohen",
+    amount: 1280,
+    status: "pending",
+    createdAt: "2026-03-09T10:15:00+02:00",
+  },
+  {
+    transactionId: "txn-1002",
+    productId: "rubber-hurricane-3-neo",
+    sellerId: "user-shira-mizrahi",
+    buyerId: "user-adi-levi",
+    amount: 249,
+    status: "completed",
+    createdAt: "2026-03-10T16:40:00+02:00",
+  },
+  {
+    transactionId: "txn-1003",
+    productId: "blade-acoustic-inner",
+    sellerId: "user-shira-mizrahi",
+    buyerId: "user-noam-cohen",
+    amount: 1110,
+    status: "in-review",
+    createdAt: "2026-03-11T09:20:00+02:00",
+  },
+];
+
+export const heroImage =
+  "https://images.unsplash.com/photo-1770189993552-04e03bc324a0?auto=format&fit=crop&w=1200&q=80";
+
+export const marketplaceFeatures = [
+  {
+    title: "אימות מקצועי",
+    description: "מודעות יכולות לכלול בדיקה מקצועית כדי לחזק אמון בין מוכרים לקונים.",
+  },
+  {
+    title: "קהילה פעילה",
+    description: "לוח מודעות של שחקנים עבור שחקנים, עם ציוד שמתחלף לפי הצורך האמיתי של הענף.",
+  },
+  {
+    title: "דאטה טכני",
+    description: "כל מודעה מציגה מהירות, סיבוב ושליטה כדי לעזור בהחלטת קנייה מדויקת יותר.",
+  },
+];
