@@ -10,6 +10,15 @@ interface SellModalProps {
   sellForm: SellFormState;
 }
 
+const productTypeOptions: Array<{ value: SellFormState["type"]; label: string }> = [
+  { value: "blade", label: "עץ (Blade)" },
+  { value: "rubber", label: "גומיה (Rubber)" },
+  { value: "table", label: "שולחן" },
+  { value: "shoes", label: "נעליים" },
+  { value: "bag", label: "תיק ציוד" },
+  { value: "accessories", label: "אביזרים" },
+];
+
 export function SellModal({
   conditions,
   currentUserName,
@@ -56,8 +65,11 @@ export function SellModal({
             value={sellForm.type}
             onChange={(event) => onFieldChange("type", event.target.value as SellFormState["type"])}
           >
-            <option value="blade">עץ</option>
-            <option value="rubber">גומיה</option>
+            {productTypeOptions.map((opt) => (
+              <option key={opt.value} value={opt.value}>
+                {opt.label}
+              </option>
+            ))}
           </select>
         </label>
 
@@ -78,7 +90,7 @@ export function SellModal({
         </label>
 
         <label className="auth-field">
-          <span>מחיר מבוקש</span>
+          <span>מחיר מבוקש (₪)</span>
           <input
             inputMode="numeric"
             type="text"
@@ -90,7 +102,7 @@ export function SellModal({
         <div className="sell-form__seller-card">
           <p className="drawer__eyebrow">פרופיל מוכר</p>
           <strong>{currentUserName}</strong>
-          <span>המודעה תופיע מיד בלוח עם סטטוס "חדש בזירה".</span>
+          <span>המודעה תופיע מיד בלוח עם תווית "חדש בזירה".</span>
         </div>
       </div>
 

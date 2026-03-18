@@ -15,7 +15,7 @@ interface HeaderProps {
 const navLinks = [
   { label: "שוק", href: "#catalog" },
   { label: "פרסום מודעה", href: "#sell" },
-  { label: "קהילה", href: "#community" },
+  { label: "קהילה", href: "#community" }, // #community id is on the feature-strip section
   { label: "אודות", href: "#footer" },
 ];
 

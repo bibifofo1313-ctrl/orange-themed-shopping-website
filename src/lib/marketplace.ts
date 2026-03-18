@@ -54,6 +54,10 @@ export const defaultConditionLabels = [
 export const productImageFallback: Record<ProductType, string> = {
   blade: "https://images.unsplash.com/photo-1662386392847-8849cf0e6189?auto=format&fit=crop&w=900&q=80",
   rubber: "https://images.unsplash.com/photo-1770189993552-04e03bc324a0?auto=format&fit=crop&w=900&q=80",
+  table: "https://images.unsplash.com/photo-1516703713542-594d741f66c1?auto=format&fit=crop&w=900&q=80",
+  shoes: "https://images.unsplash.com/photo-1662386392847-8849cf0e6189?auto=format&fit=crop&w=900&q=80",
+  bag: "https://images.unsplash.com/photo-1770189993552-04e03bc324a0?auto=format&fit=crop&w=900&q=80",
+  accessories: "https://images.unsplash.com/photo-1516703713542-594d741f66c1?auto=format&fit=crop&w=900&q=80",
 };
 
 export function toDatabaseCondition(condition: ProductCondition): ListingConditionValue {

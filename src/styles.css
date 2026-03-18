@@ -1,4 +1,5 @@
 @import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap");
+@import "tailwindcss";
 
 :root {
   color-scheme: light;
@@ -334,6 +335,18 @@ img {
   min-height: 100%;
 }
 
+.feature-card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  margin-bottom: 10px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 107, 53, 0.1);
+  color: var(--primary);
+}
+
 .feature-card p {
   margin: 10px 0 0;
   color: var(--muted);
@@ -345,6 +358,40 @@ img {
   flex-wrap: wrap;
   gap: 12px;
   margin-top: 30px;
+}
+
+.hero__proof-bar {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: 28px;
+  flex-wrap: wrap;
+}
+
+.hero__proof-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.hero__proof-item strong {
+  font-size: 1.12rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--foreground);
+}
+
+.hero__proof-item span {
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.hero__proof-divider {
+  width: 1px;
+  height: 28px;
+  background: rgba(255, 107, 53, 0.2);
+  flex-shrink: 0;
 }
 
 .button {
@@ -760,6 +807,47 @@ img {
   color: var(--muted);
   font-size: 0.9rem;
   line-height: 1.6;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.product-card__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 107, 53, 0.08);
+}
+
+.product-card__seller {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 55%;
+}
+
+.product-card__date {
+  color: var(--muted-soft);
+  font-size: 0.75rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.stat-chip small {
+  font-size: 0.62rem;
+  font-weight: 500;
+  color: var(--muted-soft);
+  margin-right: 1px;
 }
 
 .stats-row,
@@ -1340,7 +1428,7 @@ img {
   gap: 18px;
 }
 
-.info-stack > p {
+.info-stack>p {
   margin: 0;
   color: var(--muted);
   line-height: 1.7;
@@ -1711,7 +1799,8 @@ img {
   }
 }
 
-@media (hover: none), (max-width: 760px) {
+@media (hover: none),
+(max-width: 760px) {
   .quick-cart-button {
     opacity: 1;
   }

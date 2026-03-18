@@ -1,5 +1,6 @@
 import type { Session } from "@supabase/supabase-js";
 import { startTransition, useDeferredValue, useEffect, useMemo, useState } from "react";
+import { DottedSurface } from "@/components/ui/dotted-surface";
 import { AuthModal } from "./components/AuthModal";
 import { CartDrawer } from "./components/CartDrawer";
 import { FavoritesDrawer } from "./components/FavoritesDrawer";
@@ -50,18 +51,18 @@ type AuthSettings = {
 };
 type InfoDialogState =
   | {
-      type: "checkout";
-      items: number;
-      total: number;
-      userName: string | null;
-    }
+    type: "checkout";
+    items: number;
+    total: number;
+    userName: string | null;
+  }
   | {
-      type: "legal";
-      doc: LegalDocType;
-    }
+    type: "legal";
+    doc: LegalDocType;
+  }
   | {
-      type: "sell-guide";
-    }
+    type: "sell-guide";
+  }
   | null;
 
 const defaultPriceBounds: [number, number] = [0, 2000];
@@ -287,9 +288,9 @@ export default function App() {
     () =>
       marketplaceState.products.length > 0
         ? [
-            Math.min(...marketplaceState.products.map((product) => product.price)),
-            Math.max(...marketplaceState.products.map((product) => product.price)),
-          ]
+          Math.min(...marketplaceState.products.map((product) => product.price)),
+          Math.max(...marketplaceState.products.map((product) => product.price)),
+        ]
         : defaultPriceBounds,
     [marketplaceState.products],
   );
@@ -648,6 +649,8 @@ export default function App() {
           ? { speed: 8, spin: 7, control: 8 }
           : { speed: 8, spin: 9, control: 8 };
 
+      const dbProductType = (sellForm.type === "rubber" ? "rubber" : "blade") as "blade" | "rubber";
+
       const { data: insertedListing, error: insertError } = await supabase
         .from("listings")
         .insert({
@@ -660,7 +663,7 @@ export default function App() {
           listed_at: new Date().toISOString().slice(0, 10),
           price,
           primary_image_url: productImageFallback[sellForm.type],
-          product_type: sellForm.type,
+          product_type: dbProductType,
           seller_profile_id: currentProfile.profileId,
           speed: stats.speed,
           spin: stats.spin,
@@ -788,318 +791,337 @@ export default function App() {
     activeInfoDialog?.type === "legal" ? legalDocuments[activeInfoDialog.doc] : null;
 
   return (
-    <div className="app-shell" dir="rtl">
-      <Header
-        cartItemCount={cartItemCount}
-        currentUserName={currentUserName ? `${currentUserName} · יציאה` : null}
-        favoriteCount={favoriteIds.length}
-        searchValue={filters.query}
-        onAuthClick={() => {
-          void handleAuthClick();
-        }}
-        onCartClick={() => {
-          setIsFavoritesOpen(false);
-          setIsCartOpen(true);
-        }}
-        onFavoritesClick={() => {
-          setIsCartOpen(false);
-          setIsFavoritesOpen(true);
-        }}
-        onSearchChange={(query) => setFilters((current) => ({ ...current, query }))}
-      />
+    <div className="app-shell relative isolate" dir="rtl">
+      <DottedSurface className="opacity-45" />
 
-      <Hero />
+      <div className="relative z-10">
+        <Header
+          cartItemCount={cartItemCount}
+          currentUserName={currentUserName ? `${currentUserName} · יציאה` : null}
+          favoriteCount={favoriteIds.length}
+          searchValue={filters.query}
+          onAuthClick={() => {
+            void handleAuthClick();
+          }}
+          onCartClick={() => {
+            setIsFavoritesOpen(false);
+            setIsCartOpen(true);
+          }}
+          onFavoritesClick={() => {
+            setIsCartOpen(false);
+            setIsFavoritesOpen(true);
+          }}
+          onSearchChange={(query) => setFilters((current) => ({ ...current, query }))}
+        />
 
-      <FeatureHighlights features={marketplaceFeatures} />
+        <Hero />
 
-      <section className="showcase-band" id="sell">
-        <div className="container">
-          <div className="showcase-band__header">
-            <div>
-              <p>פרסום מודעה</p>
-              <h2>העלה מודעה חדשה לשוק הציוד הקהילתי</h2>
-            </div>
-            <a href="#catalog">עבור ללוח המודעות</a>
-          </div>
-          <div className="empty-state sell-state">
-            <div className="sell-state__layout">
+        <FeatureHighlights features={marketplaceFeatures} />
+
+        <section className="showcase-band" id="sell">
+          <div className="container">
+            <div className="showcase-band__header">
               <div>
-                <h3>רוצה למכור ציוד?</h3>
-                <p>
-                  עכשיו המודעות עולות ישירות ל-Supabase, עם פרופיל אמיתי, שמירת מועדפים ופניות
-                  רכישה אמיתיות מתוך סל אחד.
-                </p>
-                <div className="sell-state__actions">
-                  <button className="button button--primary" type="button" onClick={openSellFlow}>
-                    {currentProfile ? "פתח טופס מודעה" : "פתח חשבון מוכר"}
-                  </button>
-                  <button
-                    className="button button--secondary"
-                    type="button"
-                    onClick={() => setActiveInfoDialog({ type: "sell-guide" })}
-                  >
-                    איך זה עובד
-                  </button>
+                <p>פרסום מודעה</p>
+                <h2>העלה מודעה חדשה לשוק הציוד הקהילתי</h2>
+              </div>
+              <a href="#catalog">עבור ללוח המודעות</a>
+            </div>
+            <div className="empty-state sell-state">
+              <div className="sell-state__layout">
+                <div>
+                  <h3>רוצה למכור ציוד?</h3>
+                  <p>
+                    פרסם מודעה בקהילה, צור קשר עם קונים מכל הארץ, וסגור עסקה בתנאים שלך.
+                  </p>
+                  <div className="sell-state__actions">
+                    <button className="button button--primary" type="button" onClick={openSellFlow}>
+                      {currentProfile ? "פתח טופס מודעה" : "פתח חשבון מוכר"}
+                    </button>
+                    <button
+                      className="button button--secondary"
+                      type="button"
+                      onClick={() => setActiveInfoDialog({ type: "sell-guide" })}
+                    >
+                      איך זה עובד
+                    </button>
+                  </div>
+                </div>
+
+                <ul className="sell-state__checklist">
+                  <li>פותחים חשבון מוכר בחינם – עם Google או עם שם משתמש.</li>
+                  <li>ממלאים כותרת, מצב, מחיר ותיאור מדויק לציוד שלכם.</li>
+                  <li>המודעה עולה מיד ללוח הציבורי ומאפשרת לקונים לשלוח פנייה.</li>
+                  <li>התקשורת עם הקונים נשמרת מסודרת ונגישה לכם בכל עת.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="showcase-band" id="new-arrivals">
+          <div className="container">
+            <div className="showcase-band__header">
+              <div>
+                <p>נכנס עכשיו</p>
+                <h2>מודעות חדשות שעלו לזירה</h2>
+              </div>
+              <a href="#catalog">לכל המודעות</a>
+            </div>
+            <div className="showcase-band__grid">
+              {newArrivalProducts.map((product) => (
+                <ProductCard
+                  key={product.productId}
+                  isFavorite={favoriteIds.includes(product.productId)}
+                  onAddToCart={addToCart}
+                  onToggleFavorite={(productId) => {
+                    void toggleFavorite(productId);
+                  }}
+                  product={product}
+                />
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="showcase-band showcase-band--sale" id="sale">
+          <div className="container">
+            <div className="showcase-band__header">
+              <div>
+                <p>בחירות מומלצות</p>
+                <h2>מודעות בולטות עם מפרט חזק ומחיר תחרותי</h2>
+              </div>
+              <a href="#catalog">פתח את השוק</a>
+            </div>
+            <div className="showcase-band__grid">
+              {featuredProducts.map((product) => (
+                <ProductCard
+                  key={product.productId}
+                  isFavorite={favoriteIds.includes(product.productId)}
+                  onAddToCart={addToCart}
+                  onToggleFavorite={(productId) => {
+                    void toggleFavorite(productId);
+                  }}
+                  product={product}
+                />
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <main className="catalog" id="catalog">
+          <div className="container catalog__layout">
+            <ProductFilters
+              brands={brands}
+              conditions={conditions}
+              filters={filters}
+              priceBounds={priceBounds}
+              onChange={setFilters}
+            />
+
+            <section className="catalog__content" aria-label="לוח המוצרים">
+              <div className="catalog__heading">
+                <div>
+                  <h2>לוח המודעות</h2>
+                  <p>
+                    מציגים {filteredProducts.length} מתוך {marketplaceState.products.length} מודעות
+                  </p>
                 </div>
               </div>
 
-              <ul className="sell-state__checklist">
-                <li>נכנסים עם Google, והפרופיל נוצר אוטומטית דרך Supabase Auth.</li>
-                <li>מוסיפים כותרת, מצב, מחיר ותיאור לציוד.</li>
-                <li>המודעה נשמרת בטבלה `listings` ומופיעה מיידית בלוח.</li>
-                <li>פניות רכישה מהעגלה נשמרות כ-`inquiries` ו-`inquiry_items`.</li>
-              </ul>
-            </div>
+              {isCatalogLoading ? (
+                <div className="empty-state">
+                  <h3>טוענים את הלוח</h3>
+                  <p>מביאים את כל המודעות הפעילות...</p>
+                </div>
+              ) : filteredProducts.length > 0 ? (
+                <div className="product-grid">
+                  {filteredProducts.map((product) => (
+                    <ProductCard
+                      key={product.productId}
+                      isFavorite={favoriteIds.includes(product.productId)}
+                      onAddToCart={addToCart}
+                      onToggleFavorite={(productId) => {
+                        void toggleFavorite(productId);
+                      }}
+                      product={product}
+                    />
+                  ))}
+                </div>
+              ) : (
+                <div className="empty-state">
+                  <h3>לא נמצאו פריטים</h3>
+                  <p>נסה לשנות את החיפוש, הפילטרים, או טווח המחיר.</p>
+                  <button
+                    className="button button--secondary"
+                    type="button"
+                    style={{ marginTop: "16px" }}
+                    onClick={() =>
+                      setFilters((current) => ({
+                        ...current,
+                        brands: [],
+                        conditions: [],
+                        priceRange: priceBounds,
+                        query: "",
+                      }))
+                    }
+                  >
+                    נקה פילטרים
+                  </button>
+                </div>
+              )}
+            </section>
           </div>
-        </div>
-      </section>
+        </main>
 
-      <section className="showcase-band" id="new-arrivals">
-        <div className="container">
-          <div className="showcase-band__header">
-            <div>
-              <p>נכנס עכשיו</p>
-              <h2>מודעות חדשות שעלו לזירה</h2>
-            </div>
-            <a href="#catalog">לכל המודעות</a>
-          </div>
-          <div className="showcase-band__grid">
-            {newArrivalProducts.map((product) => (
-              <ProductCard
-                key={product.productId}
-                isFavorite={favoriteIds.includes(product.productId)}
-                onAddToCart={addToCart}
-                onToggleFavorite={(productId) => {
-                  void toggleFavorite(productId);
-                }}
-                product={product}
-              />
-            ))}
-          </div>
-        </div>
-      </section>
+        <Footer
+          isNewsletterSubscribed={isNewsletterSubscribed}
+          newsletterEmail={newsletterEmail}
+          onLegalClick={(doc) => setActiveInfoDialog({ type: "legal", doc })}
+          onNewsletterEmailChange={setNewsletterEmail}
+          onNewsletterSubmit={() => {
+            void handleNewsletterSubmit();
+          }}
+        />
 
-      <section className="showcase-band showcase-band--sale" id="sale">
-        <div className="container">
-          <div className="showcase-band__header">
-            <div>
-              <p>בחירות מומלצות</p>
-              <h2>מודעות בולטות עם מפרט חזק ומחיר תחרותי</h2>
-            </div>
-            <a href="#catalog">פתח את השוק</a>
-          </div>
-          <div className="showcase-band__grid">
-            {featuredProducts.map((product) => (
-              <ProductCard
-                key={product.productId}
-                isFavorite={favoriteIds.includes(product.productId)}
-                onAddToCart={addToCart}
-                onToggleFavorite={(productId) => {
-                  void toggleFavorite(productId);
-                }}
-                product={product}
-              />
-            ))}
-          </div>
-        </div>
-      </section>
+        <FavoritesDrawer
+          favoriteProducts={favoriteProducts}
+          isOpen={isFavoritesOpen}
+          onAddToCart={addToCart}
+          onClose={() => setIsFavoritesOpen(false)}
+          onRemoveFavorite={(productId) => {
+            void toggleFavorite(productId);
+          }}
+        />
 
-      <main className="catalog" id="catalog">
-        <div className="container catalog__layout">
-          <ProductFilters
-            brands={brands}
-            conditions={conditions}
-            filters={filters}
-            priceBounds={priceBounds}
-            onChange={setFilters}
-          />
+        <CartDrawer
+          cartItems={cartItems}
+          isOpen={isCartOpen}
+          onClose={() => setIsCartOpen(false)}
+          onRemoveItem={removeFromCart}
+          onSubmitInquiry={() => {
+            void handleSubmitInquiry();
+          }}
+          onUpdateQuantity={updateQuantity}
+        />
 
-          <section className="catalog__content" aria-label="לוח המוצרים">
-            <div className="catalog__heading">
-              <div>
-                <h2>לוח המודעות</h2>
-                <p>
-                  מציגים {filteredProducts.length} מתוך {marketplaceState.products.length} מודעות
-                </p>
-              </div>
-            </div>
+        <AuthModal
+          authState={authState}
+          onClose={closeAuthModal}
+          onFieldChange={(field, value) => setAuthState((current) => ({ ...current, [field]: value }))}
+          onModeChange={(mode) => setAuthState((current) => ({ ...current, mode }))}
+          onSubmit={() => {
+            void submitAuth();
+          }}
+          onGoogleSignIn={() => {
+            void handleGoogleAuth();
+          }}
+        />
 
-            {isCatalogLoading ? (
-              <div className="empty-state">
-                <h3>טוענים את השוק החי</h3>
-                <p>מביאים מודעות אמיתיות מתוך Supabase.</p>
-              </div>
-            ) : filteredProducts.length > 0 ? (
-              <div className="product-grid">
-                {filteredProducts.map((product) => (
-                  <ProductCard
-                    key={product.productId}
-                    isFavorite={favoriteIds.includes(product.productId)}
-                    onAddToCart={addToCart}
-                    onToggleFavorite={(productId) => {
-                      void toggleFavorite(productId);
-                    }}
-                    product={product}
-                  />
-                ))}
-              </div>
-            ) : (
-              <div className="empty-state">
-                <h3>לא נמצאו פריטים</h3>
-                <p>נסה לעדכן חיפוש, מותג, מצב מוצר או טווח מחיר.</p>
-              </div>
-            )}
-          </section>
-        </div>
-      </main>
-
-      <Footer
-        isNewsletterSubscribed={isNewsletterSubscribed}
-        newsletterEmail={newsletterEmail}
-        onLegalClick={(doc) => setActiveInfoDialog({ type: "legal", doc })}
-        onNewsletterEmailChange={setNewsletterEmail}
-        onNewsletterSubmit={() => {
-          void handleNewsletterSubmit();
-        }}
-      />
-
-      <FavoritesDrawer
-        favoriteProducts={favoriteProducts}
-        isOpen={isFavoritesOpen}
-        onAddToCart={addToCart}
-        onClose={() => setIsFavoritesOpen(false)}
-        onRemoveFavorite={(productId) => {
-          void toggleFavorite(productId);
-        }}
-      />
-
-      <CartDrawer
-        cartItems={cartItems}
-        isOpen={isCartOpen}
-        onClose={() => setIsCartOpen(false)}
-        onRemoveItem={removeFromCart}
-        onSubmitInquiry={() => {
-          void handleSubmitInquiry();
-        }}
-        onUpdateQuantity={updateQuantity}
-      />
-
-      <AuthModal
-        authState={authState}
-        onClose={closeAuthModal}
-        onFieldChange={(field, value) => setAuthState((current) => ({ ...current, [field]: value }))}
-        onModeChange={(mode) => setAuthState((current) => ({ ...current, mode }))}
-        onSubmit={() => {
-          void submitAuth();
-        }}
-        onGoogleSignIn={() => {
-          void handleGoogleAuth();
-        }}
-      />
-
-      <InfoModal
-        eyebrow="Publishing"
-        isOpen={isSellModalOpen}
-        onClose={() => setIsSellModalOpen(false)}
-        title="מודעה חדשה לשוק"
-      >
-        <SellModal
-          conditions={conditions}
-          currentUserName={currentUserName}
+        <InfoModal
+          eyebrow="Publishing"
           isOpen={isSellModalOpen}
           onClose={() => setIsSellModalOpen(false)}
-          onFieldChange={(field, value) => setSellForm((current) => ({ ...current, [field]: value }))}
-          onSubmit={() => {
-            void submitSellForm();
-          }}
-          sellForm={sellForm}
+          title="מודעה חדשה לשוק"
+        >
+          <SellModal
+            conditions={conditions}
+            currentUserName={currentUserName}
+            isOpen={isSellModalOpen}
+            onClose={() => setIsSellModalOpen(false)}
+            onFieldChange={(field, value) => setSellForm((current) => ({ ...current, [field]: value }))}
+            onSubmit={() => {
+              void submitSellForm();
+            }}
+            sellForm={sellForm}
+          />
+        </InfoModal>
+
+        <InfoModal
+          eyebrow={
+            activeInfoDialog?.type === "checkout"
+              ? "Request sent"
+              : activeInfoDialog?.type === "sell-guide"
+                ? "Seller flow"
+                : activeLegalDoc?.eyebrow
+          }
+          isOpen={activeInfoDialog !== null}
+          onClose={() => setActiveInfoDialog(null)}
+          title={
+            activeInfoDialog?.type === "checkout"
+              ? "פניית הרכישה הועברה"
+              : activeInfoDialog?.type === "sell-guide"
+                ? "איך מפרסמים מודעה מנצחת"
+                : activeLegalDoc?.title ?? ""
+          }
+        >
+          {activeInfoDialog?.type === "checkout" ? (
+            <div className="info-stack">
+              <p>
+                {activeInfoDialog.userName
+                  ? `${activeInfoDialog.userName}, הפנייה שלך הועברה למוכרים הרלוונטיים.`
+                  : "הפנייה שלך הועברה למוכרים הרלוונטיים."}
+              </p>
+              <div className="info-summary">
+                <div>
+                  <span>סה״כ פריטים</span>
+                  <strong>{activeInfoDialog.items}</strong>
+                </div>
+                <div>
+                  <span>סה״כ לפנייה</span>
+                  <strong>₪{new Intl.NumberFormat("he-IL").format(activeInfoDialog.total)}</strong>
+                </div>
+              </div>
+              <ul className="info-list">
+                <li>המוכרים יקבלו את רשימת הפריטים והכמויות שביקשת.</li>
+                <li>פגישות, משלוח ומשא ומתן נשארים בשליטה שלך.</li>
+                <li>אפשר לבנות סל חדש מיד ולהמשיך לעקוב אחרי מודעות נוספות.</li>
+              </ul>
+            </div>
+          ) : null}
+
+          {activeInfoDialog?.type === "sell-guide" ? (
+            <div className="info-stack">
+              <p>שלושה צעדים פשוטים הופכים מודעה כללית למודעה שמביאה פניות איכותיות.</p>
+              <div className="info-grid">
+                <article className="filters-card">
+                  <h3>1. כותרת חדה</h3>
+                  <p>שלב שם מותג, דגם ומצב. לדוגמה: Viscaria FL במצב מצוין.</p>
+                </article>
+                <article className="filters-card">
+                  <h3>2. פירוט אמיתי</h3>
+                  <p>ציין ידית, משקל, עובי גומיה, שנות שימוש וכל תיקון שנעשה.</p>
+                </article>
+                <article className="filters-card">
+                  <h3>3. מחיר ריאלי</h3>
+                  <p>מודעות עם מחיר ברור ומפרט מלא מקבלות תגובה מהירה יותר.</p>
+                </article>
+              </div>
+            </div>
+          ) : null}
+
+          {activeLegalDoc ? (
+            <div className="info-stack">
+              {activeLegalDoc.sections.map((section) => (
+                <section className="info-section" key={section.heading}>
+                  <h3>{section.heading}</h3>
+                  <ul className="info-list">
+                    {section.items.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </section>
+              ))}
+            </div>
+          ) : null}
+        </InfoModal>
+
+        <StatusToast
+          key={toastState?.id ?? "toast-empty"}
+          message={toastState?.message ?? null}
+          onClose={() => setToastState(null)}
         />
-      </InfoModal>
-
-      <InfoModal
-        eyebrow={
-          activeInfoDialog?.type === "checkout"
-            ? "Request sent"
-            : activeInfoDialog?.type === "sell-guide"
-              ? "Seller flow"
-              : activeLegalDoc?.eyebrow
-        }
-        isOpen={activeInfoDialog !== null}
-        onClose={() => setActiveInfoDialog(null)}
-        title={
-          activeInfoDialog?.type === "checkout"
-            ? "פניית הרכישה הועברה"
-            : activeInfoDialog?.type === "sell-guide"
-              ? "איך מפרסמים מודעה מנצחת"
-              : activeLegalDoc?.title ?? ""
-        }
-      >
-        {activeInfoDialog?.type === "checkout" ? (
-          <div className="info-stack">
-            <p>
-              {activeInfoDialog.userName
-                ? `${activeInfoDialog.userName}, הפנייה שלך הועברה למוכרים הרלוונטיים.`
-                : "הפנייה שלך הועברה למוכרים הרלוונטיים."}
-            </p>
-            <div className="info-summary">
-              <div>
-                <span>סה״כ פריטים</span>
-                <strong>{activeInfoDialog.items}</strong>
-              </div>
-              <div>
-                <span>סה״כ לפנייה</span>
-                <strong>₪{new Intl.NumberFormat("he-IL").format(activeInfoDialog.total)}</strong>
-              </div>
-            </div>
-            <ul className="info-list">
-              <li>המוכרים יקבלו את רשימת הפריטים והכמויות שביקשת.</li>
-              <li>פגישות, משלוח ומשא ומתן נשארים בשליטה שלך.</li>
-              <li>אפשר לבנות סל חדש מיד ולהמשיך לעקוב אחרי מודעות נוספות.</li>
-            </ul>
-          </div>
-        ) : null}
-
-        {activeInfoDialog?.type === "sell-guide" ? (
-          <div className="info-stack">
-            <p>שלושה צעדים פשוטים הופכים מודעה כללית למודעה שמביאה פניות איכותיות.</p>
-            <div className="info-grid">
-              <article className="filters-card">
-                <h3>1. כותרת חדה</h3>
-                <p>שלב שם מותג, דגם ומצב. לדוגמה: Viscaria FL במצב מצוין.</p>
-              </article>
-              <article className="filters-card">
-                <h3>2. פירוט אמיתי</h3>
-                <p>ציין ידית, משקל, עובי גומיה, שנות שימוש וכל תיקון שנעשה.</p>
-              </article>
-              <article className="filters-card">
-                <h3>3. מחיר ריאלי</h3>
-                <p>מודעות עם מחיר ברור ומפרט מלא מקבלות תגובה מהירה יותר.</p>
-              </article>
-            </div>
-          </div>
-        ) : null}
-
-        {activeLegalDoc ? (
-          <div className="info-stack">
-            {activeLegalDoc.sections.map((section) => (
-              <section className="info-section" key={section.heading}>
-                <h3>{section.heading}</h3>
-                <ul className="info-list">
-                  {section.items.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </section>
-            ))}
-          </div>
-        ) : null}
-      </InfoModal>
-
-      <StatusToast
-        key={toastState?.id ?? "toast-empty"}
-        message={toastState?.message ?? null}
-        onClose={() => setToastState(null)}
-      />
+      </div>
     </div>
   );
 }

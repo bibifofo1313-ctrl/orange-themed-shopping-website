@@ -22,6 +22,23 @@ export function Hero() {
               פרסום מודעה
             </a>
           </div>
+
+          <div className="hero__proof-bar">
+            <div className="hero__proof-item">
+              <strong>מאות</strong>
+              <span>מודעות פורסמו</span>
+            </div>
+            <div className="hero__proof-divider" aria-hidden="true" />
+            <div className="hero__proof-item">
+              <strong>עשרות</strong>
+              <span>מוכרים פעילים</span>
+            </div>
+            <div className="hero__proof-divider" aria-hidden="true" />
+            <div className="hero__proof-item">
+              <strong>בישראל</strong>
+              <span>שילוח לכל הארץ</span>
+            </div>
+          </div>
         </div>
 
         <div className="hero__visual" aria-hidden="true">

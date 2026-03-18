@@ -1,4 +1,4 @@
-import { Heart, ShoppingCart } from "lucide-react";
+import { Heart, ShoppingCart, User } from "lucide-react";
 import type { Product } from "../types";
 
 interface ProductCardProps {
@@ -6,6 +6,20 @@ interface ProductCardProps {
   onAddToCart: (product: Product) => void;
   onToggleFavorite: (productId: string) => void;
   product: Product;
+}
+
+function relativeDate(dateStr: string): string {
+  const listed = new Date(dateStr);
+  const now = new Date();
+  const diffMs = now.getTime() - listed.getTime();
+  const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+
+  if (diffDays === 0) return "היום";
+  if (diffDays === 1) return "אתמול";
+  if (diffDays < 7) return `לפני ${diffDays} ימים`;
+  if (diffDays < 14) return "לפני שבוע";
+  if (diffDays < 30) return `לפני ${Math.floor(diffDays / 7)} שבועות`;
+  return `לפני ${Math.floor(diffDays / 30)} חודשים`;
 }
 
 export function ProductCard({
@@ -56,15 +70,15 @@ export function ProductCard({
         <div className="stats-row" aria-label="נתונים טכניים">
           <div className="stat-chip">
             <span>מהירות</span>
-            <strong>{product.stats.speed}</strong>
+            <strong>{product.stats.speed}<small>/10</small></strong>
           </div>
           <div className="stat-chip">
             <span>סיבוב</span>
-            <strong>{product.stats.spin}</strong>
+            <strong>{product.stats.spin}<small>/10</small></strong>
           </div>
           <div className="stat-chip">
             <span>שליטה</span>
-            <strong>{product.stats.control}</strong>
+            <strong>{product.stats.control}<small>/10</small></strong>
           </div>
         </div>
 
@@ -73,6 +87,16 @@ export function ProductCard({
           {formattedOriginalPrice && product.originalPrice && product.originalPrice > product.price ? (
             <span>₪{formattedOriginalPrice}</span>
           ) : null}
+        </div>
+
+        <div className="product-card__meta">
+          {product.sellerName ? (
+            <span className="product-card__seller">
+              <User size={12} />
+              {product.sellerName}
+            </span>
+          ) : null}
+          <span className="product-card__date">{relativeDate(product.listedAt)}</span>
         </div>
       </div>
     </article>

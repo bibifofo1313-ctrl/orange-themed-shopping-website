@@ -1,6 +1,6 @@
 export type SortOption = "featured" | "price-low" | "price-high" | "speed" | "newest";
 
-export type ProductType = "blade" | "rubber";
+export type ProductType = "blade" | "rubber" | "table" | "shoes" | "bag" | "accessories";
 
 export type ProductCondition = "חדש מהקופסה" | "משומש במצב מצוין" | "מצב טוב";
 
